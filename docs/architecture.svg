@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500">
+  <rect width="920" height="500" rx="12" fill="#0f172a"/>
+  <text x="460" y="38" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">AeroSec-HQ Segmented Enterprise &amp; OT/IT Network Topology</text>
+  <text x="460" y="60" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">HSRP Gateway Redundancy • VLAN Isolation • L2 Hardening (DHCP Snooping, DAI, Port Security)</text>
+
+  <!-- Edge Firewall / WAN -->
+  <rect x="350" y="85" width="220" height="56" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="460" y="110" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">EDGE-FW / WAN-RTR</text>
+  <text x="460" y="128" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Perimeter Firewall &amp; DMZ (VLAN 30)</text>
+
+  <!-- Core / Distribution Switches -->
+  <rect x="170" y="200" width="220" height="68" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="280" y="226" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">CORE-DIST-SW1</text>
+  <text x="280" y="244" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="11">HSRP Active: VLAN 10, 30, 99</text>
+  <text x="280" y="258" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Rapid-PVST+ | L3 SVI</text>
+
+  <rect x="530" y="200" width="220" height="68" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="640" y="226" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">CORE-DIST-SW2</text>
+  <text x="640" y="244" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="11">HSRP Active: VLAN 20 (ENG/OT)</text>
+  <text x="640" y="258" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Rapid-PVST+ | L3 SVI</text>
+
+  <!-- Links: Edge to Core -->
+  <line x1="415" y1="141" x2="280" y2="200" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="505" y1="141" x2="640" y2="200" stroke="#38bdf8" stroke-width="2"/>
+  <!-- HSRP Trunk between Core switches -->
+  <line x1="390" y1="234" x2="530" y2="234" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="460" y="224" text-anchor="middle" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="11">EtherChannel Trunk</text>
+
+  <!-- Access Switches -->
+  <rect x="110" y="345" width="280" height="82" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="250" y="372" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">ACCESS-CORP-SW1</text>
+  <text x="250" y="392" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12">VLAN 10: CORP_IT (10.20.10.0/24)</text>
+  <text x="250" y="410" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Port-Security • DHCP Snooping • DAI</text>
+
+  <rect x="530" y="345" width="280" height="82" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <text x="670" y="372" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">ACCESS-ENG-OT-SW2</text>
+  <text x="670" y="392" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12">VLAN 20: ENG_OT_ISOLATED (10.20.20.0/24)</text>
+  <text x="670" y="410" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">ACL Isolated from VLAN 10 • Port-Security</text>
+
+  <!-- Dual-homed Uplinks -->
+  <line x1="250" y1="268" x2="210" y2="345" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="590" y1="268" x2="290" y2="345" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="330" y1="268" x2="630" y2="345" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="670" y1="268" x2="710" y2="345" stroke="#ef4444" stroke-width="2"/>
+
+  <!-- Footer Note -->
+  <text x="460" y="468" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Management VLAN 99 (10.20.99.0/28) — SSHv2 Only • Syslog (10.20.99.10) • NTP (10.20.99.11)</text>
+</svg>
